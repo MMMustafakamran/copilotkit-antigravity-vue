@@ -285,7 +285,7 @@ jobs:
       fail-fast: false
       matrix: ${{ fromJSON(needs.plan.outputs.matrix) }}
     env:
-      OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+      GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
       CPK_INTELLIGENCE_API_KEY: ${{ secrets.CPK_INTELLIGENCE_API_KEY }}
     steps:
       - uses: actions/checkout@v4
@@ -368,7 +368,7 @@ jobs:
           set -euo pipefail
           mkdir -p logs
           nohup bash start-all.sh > logs/start-all.log 2>&1 &
-          for hp in 8531/agent/health 8532/ 8534/ 8535/ 8536/ 8530/api/copilotkit/info 5170/; do
+          for hp in 8531/health 8532/ 8533/ 8534/health 8530/api/copilotkit/info 8535/api/copilotkit/info 8536/api/copilotkit/info 8537/api/copilotkit/info 8538/hitl/api/copilotkit/info 8539/ 5170/; do
             port=${hp%%/*}; path=/${hp#*/}
             ok=
             tries=120; case "$port" in 8???) tries=48 ;; esac   # a dead backend costs 4 min, not 10
@@ -442,7 +442,7 @@ jobs:
       fail-fast: false
       matrix: ${{ fromJSON(needs.plan.outputs.matrix) }}
     env:
-      OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+      GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
       CPK_INTELLIGENCE_API_KEY: ${{ secrets.CPK_INTELLIGENCE_API_KEY }}
     steps:
       - uses: actions/checkout@v4
@@ -525,7 +525,7 @@ jobs:
           set -euo pipefail
           mkdir -p logs
           nohup bash start-all.sh > logs/start-all.log 2>&1 &
-          for hp in 8531/agent/health 8532/ 8534/ 8535/ 8536/ 8530/api/copilotkit/info 5170/; do
+          for hp in 8531/health 8532/ 8533/ 8534/health 8530/api/copilotkit/info 8535/api/copilotkit/info 8536/api/copilotkit/info 8537/api/copilotkit/info 8538/hitl/api/copilotkit/info 8539/ 5170/; do
             port=${hp%%/*}; path=/${hp#*/}
             ok=
             tries=120; case "$port" in 8???) tries=48 ;; esac   # a dead backend costs 4 min, not 10
@@ -613,7 +613,7 @@ jobs:
       fail-fast: false
       matrix: ${{ fromJSON(needs.plan.outputs.matrix) }}
     env:
-      OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+      GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
       CPK_INTELLIGENCE_API_KEY: ${{ secrets.CPK_INTELLIGENCE_API_KEY }}
     steps:
       - uses: actions/checkout@v4
@@ -696,7 +696,7 @@ jobs:
           set -euo pipefail
           mkdir -p logs
           nohup bash start-all.sh > logs/start-all.log 2>&1 &
-          for hp in 8531/agent/health 8532/ 8534/ 8535/ 8536/ 8530/api/copilotkit/info 5170/; do
+          for hp in 8531/health 8532/ 8533/ 8534/health 8530/api/copilotkit/info 8535/api/copilotkit/info 8536/api/copilotkit/info 8537/api/copilotkit/info 8538/hitl/api/copilotkit/info 8539/ 5170/; do
             port=${hp%%/*}; path=/${hp#*/}
             ok=
             tries=120; case "$port" in 8???) tries=48 ;; esac   # a dead backend costs 4 min, not 10

@@ -20,16 +20,20 @@ Every clip is watched by a person before it is uploaded. Never review, score or 
 
 - Ports (never 3000 / 8000):
   - **5170**: frontend (Vite)
-  - **8530**: runtime (my-copilot-app/server.openai.ts, one runtime per path prefix)
-  - **8531**: agent for the guide pages (backend/main.py)
-  - **8532**: page agents: chat (backend/pages_chat.py)
-  - **8534**: page agents: generative UI (backend/genui/app.py)
-  - **8535**: the Vue quickstart's own server.ts (quickstart route only)
-  - **8536**: page agents: shared state, HITL, sub-agents (backend/interact/app.py)
-- Keys: `OPENAI_API_KEY`, `CPK_INTELLIGENCE_API_KEY`. Names in `.env.example`; values in gitignored env files locally and GitHub secrets in CI. Never print or commit them.
-- No Gemini key yet: Antigravity runs only on Gemini, so agent pages fail until a GOOGLE_API_KEY / GEMINI_API_KEY secret is added; not filmed until then.
-- The doc's ports 5173 / 8200 / 8000 are overridden. Page agents take 8132–8139; the runtime is one CopilotRuntime per path prefix (`/<page>/api/copilotkit`).
-- The Vue quickstart has no Vue steps or Python agent (FINDINGS #1): the runtime's `HttpAgent`s (`default`, `openai_agent`) and the agents behind them are harness wiring; the finding stands.
+  - **8530**: runtime my-copilot-app/server.antigravity.ts (quickstart, frontend tools, governed actions, webmcp)
+  - **8531**: quickstart Antigravity agent (backend/main.py), also the chat pages
+  - **8532**: genui pages agent (backend/genui_main.py: /tool-rendering, /default)
+  - **8533**: shared-state pages agent (backend/shared_state_main.py)
+  - **8534**: interact pages agent (backend/interact_main.py: /hitl, /interrupt, /subagents)
+  - **8535**: chat runtime (my-copilot-app/server.chat.ts)
+  - **8536**: genui runtime (my-copilot-app/server.genui.ts: /api, /tools, /mcp)
+  - **8537**: shared-state runtime (my-copilot-app/server.state.ts)
+  - **8538**: interact runtime (my-copilot-app/server.interact.ts, /<page>/api/copilotkit)
+  - **8539**: threads runtime with CopilotKit Intelligence (my-copilot-app/server.threads.ts)
+- Keys: `GEMINI_API_KEY`, `CPK_INTELLIGENCE_API_KEY`. Names in `.env.example`; values in gitignored env files locally and GitHub secrets in CI. Never print or commit them.
+- No Gemini key in CI yet: the doc's agents read os.environ["GEMINI_API_KEY"] at import, so the four backends exit with KeyError and every agent page fails until a GEMINI_API_KEY secret is added; not filmed until then.
+- The doc's ports 5173 / 8200 / 8000 are overridden. Backends 8531-8534, runtimes 8530 and 8535-8539.
+- The Vue quickstart only registers a BuiltInAgent and never an Antigravity agent: every runtime's HttpAgent to the Antigravity backends is harness wiring; the finding stands.
 - `vite` dev never type-checks: `vue-tsc` / `vite build` errors are build-only findings.
 - Start everything: `bash start-all.sh`. Recorder: `autorecorder/` (`npm run record -- --pages=<id>`, `doctor`); `autorecorder/core/` is generated, never edited here.
 - `assignment.json` is the single record per page: status, findings, and for a working page its clip.
